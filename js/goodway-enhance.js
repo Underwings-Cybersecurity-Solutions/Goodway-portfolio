@@ -1041,10 +1041,10 @@
     /* Dimensions let Facebook/LinkedIn avoid a probe request */
     ensureMeta('og:image:width',  '1200', 'property');
     ensureMeta('og:image:height', '630',  'property');
-    ensureMeta('og:image:alt',    'Good Way General Trading — authorised UAE distributor', 'property');
+    ensureMeta('og:image:alt',    'Good Way General Trading — trusted international principals, delivered locally', 'property');
     /* Twitter large-card image alongside og:image */
     ensureMeta('twitter:image',   SHARE_CARD);
-    ensureMeta('twitter:image:alt', 'Good Way General Trading — authorised UAE distributor');
+    ensureMeta('twitter:image:alt', 'Good Way General Trading — trusted international principals, delivered locally');
 
     /* ------------------------------------------------------------
        og:url — mirror the page's canonical so shares resolve to the
@@ -1140,7 +1140,7 @@
           'AEES · Yuasa',
           'DC/AC power supplies & emergency lighting',
           'Sealed lead-acid standby batteries',
-          'Authorised UAE distributor since 2014'
+          'Trusted UAE partner since 2014'
         ]
       },
       'divisions/heavy-equipment.html': {
