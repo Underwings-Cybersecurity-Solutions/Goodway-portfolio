@@ -3451,6 +3451,14 @@ html.gw-splash-seen .gw-splash { display: none !important; }
     var(--gw-ivory);
   overflow: hidden;
 }
+/* The breadcrumb nav (js-injected on every /divisions/ page, see
+   goodway-enhance.js §13) already clears the sticky navbar, so the
+   hero's own large top padding — sized for sitting directly under the
+   navbar with no breadcrumb — becomes a second, redundant gap. Tighten
+   it whenever a breadcrumb actually precedes the hero. */
+.gw-breadcrumb + main .gw-division-hero:first-child {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
 .gw-division-hero::after {
   content: "";
   position: absolute;
