@@ -130,8 +130,15 @@ function parseCareersHtml() {
       .split('&middot;').map(s => decodePlain(s).trim());
     const summary = decodePlain((inner.match(/<p class="gw-job__summary">([\s\S]*?)<\/p>/) || [])[1] || '').trim();
     const description = ((inner.match(/<div class="gw-job__desc">([\s\S]*?)<\/div>\s*<\/details>/) || [])[1] || '').trim();
+    /* Card photo — matched on the class alone so it works whether the <img> is a
+       direct child of the card or nested inside .gw-job__media. */
+    const imgTag = (inner.match(/<img\b[^>]*gw-job__img[^>]*>/) || [])[0] || '';
+    const image_path = (imgTag.match(/src="([^"]+)"/) || [])[1] || null;
+    const image_alt = decodePlain((imgTag.match(/alt="([^"]*)"/) || [])[1] || '') || null;
     jobs.push({
       slug: slug,
+      image_path: image_path,
+      image_alt: image_alt,
       title: title,
       department: metaParts[0] || '',
       location: metaParts[1] || '',
@@ -192,8 +199,8 @@ const tx = db.transaction(function () {
 
   db.exec('DELETE FROM jobs;');
   const insJ = db.prepare(`
-    INSERT INTO jobs (slug, title, department, location, employment_type, closing_date, summary, description, sort_order, is_published)
-    VALUES (@slug, @title, @department, @location, @employment_type, @closing_date, @summary, @description, @sort_order, 1)
+    INSERT INTO jobs (slug, title, department, location, employment_type, closing_date, summary, description, image_path, image_alt, sort_order, is_published)
+    VALUES (@slug, @title, @department, @location, @employment_type, @closing_date, @summary, @description, @image_path, @image_alt, @sort_order, 1)
   `);
   jobs.forEach(function (j) { insJ.run(j); });
 });

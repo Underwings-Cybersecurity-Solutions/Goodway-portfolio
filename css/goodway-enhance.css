@@ -932,10 +932,17 @@ body .paragraph.bold-lime-green {
 .gw-u-constrained-640 { max-width: 640px; }
 .gw-u-constrained-820 { max-width: 820px; }
 
-/* Hero right column removed on homepage — let the left copy breathe */
+/* Hero right column removed on homepage — let the left copy breathe.
+   .hero-wrap is display:flex with justify-content:center, and .hero-left is
+   80% wide (60% at >=1440px, 70% at >=1920px). With no right column that
+   centred the copy block, leaving the h1 inset 10-20% from the container edge
+   while every section below started at the edge — and the inset shrank again
+   at 1920px. Pin the block to the container's left edge and cap it for
+   readability instead, so the hero and the content below share one left edge.
+   Two-column heroes (contact.html) keep the original centred behaviour. */
 .hero-right--removed { display: none !important; }
-section.hero-section:has(.hero-right--removed) .hero-wrap { grid-template-columns: 1fr !important; }
-section.hero-section:has(.hero-right--removed) .hero-left { max-width: 960px; }
+section.hero-section:has(.hero-right--removed) .hero-wrap { justify-content: flex-start; }
+section.hero-section:has(.hero-right--removed) .hero-left { width: 100%; max-width: 960px; }
 .navbar.is-scrolled .logo-brand img { max-height: 72px; }
 @media (max-width: 991px) { .navbar .logo-brand img { max-height: 72px; } }
 @media (max-width: 479px) { .navbar .logo-brand img { max-height: 58px; } }

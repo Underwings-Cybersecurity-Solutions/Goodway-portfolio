@@ -88,6 +88,30 @@ function renderSectorsGrid() {
 }
 
 /* ---------- Careers openings ---------- */
+/* Role icon badged over each job card's photo. Matched on slug first, then on
+   department/title keywords, falling back to a generic briefcase. Keep these in
+   step with the hand-authored cards in careers.html. */
+const JOB_ICON_PATHS = {
+  coordinator: '<path d="M9 3h6v3H9z"/><path d="M15 4.5h2.5A1.5 1.5 0 0 1 19 6v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V6a1.5 1.5 0 0 1 1.5-1.5H9"/><path d="M8.5 10.5h7M8.5 14h4.5M8.5 17.5h3"/>',
+  sales:       '<path d="M4 19V5M4 19h16"/><path d="M7 15.5l3.5-4 3 2.5 4-5"/><path d="M14.5 8.5h3.5V12"/>',
+  driver:      '<path d="M3 7h10.5v8.5H3z"/><path d="M13.5 10.5h3l2.5 3v2h-5.5"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="16.2" cy="17.5" r="1.7"/><path d="M8.8 17.5h5.7"/>',
+  rfq:         '<path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/>',
+  procurement: '<path d="M12 3.5l8 4.2v8.6L12 20.5 4 16.3V7.7z"/><path d="M4 7.7l8 4.2 8-4.2"/><path d="M12 11.9v8.6"/>',
+  briefcase:   '<path d="M4.5 7.5h15A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3 12.5h18"/>'
+};
+
+function jobIcon(j) {
+  const hay = [j.slug, j.department, j.title].filter(Boolean).join(' ').toLowerCase();
+  let key = 'briefcase';
+  if (/rfq|quotation|quote/.test(hay))            key = 'rfq';
+  else if (/procure|purchas|warehouse|stock/.test(hay)) key = 'procurement';
+  else if (/driver|transport|logistic|fleet/.test(hay)) key = 'driver';
+  else if (/coordinat|operation|admin/.test(hay)) key = 'coordinator';
+  else if (/sales|marketing|business|account/.test(hay)) key = 'sales';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+         'stroke-linecap="round" stroke-linejoin="round">' + JOB_ICON_PATHS[key] + '</svg>';
+}
+
 function renderCareersList() {
   const rows = db.prepare(`
     SELECT * FROM jobs WHERE is_published = 1
@@ -112,19 +136,28 @@ function renderCareersList() {
       : '';
     const closesAttr = j.closing_date ? ' data-closes="' + escAttr(j.closing_date) + '"' : '';
     const closesLine = j.closing_date
-      ? '          <div class="gw-job__closes">Applications close ' + esc(fmtDate(j.closing_date).full) + '</div>'
+      ? '            <div class="gw-job__closes">Applications close ' + esc(fmtDate(j.closing_date).full) + '</div>'
       : '';
     return [
       '        <article class="gw-job" id="job-' + escAttr(j.slug) + '"' + closesAttr + '>',
       (j.image_path
-        ? '          <img class="gw-job__img" src="' + escAttr(j.image_path) + '" alt="' + escAttr(j.title) + '" loading="lazy">'
+        ? '          <div class="gw-job__media">\n' +
+          '            <img class="gw-job__img" src="' + escAttr(j.image_path) + '" alt="' + escAttr(j.image_alt || j.title) + '" loading="lazy" decoding="async" width="880" height="586">\n' +
+          '            <span class="gw-job__icon" aria-hidden="true">' + jobIcon(j) + '</span>\n' +
+          '          </div>'
         : ''),
       '          <div class="gw-job__head">',
       '            <h3 class="gw-job__title">' + esc(j.title) + '</h3>',
       '            <span class="gw-job__type">' + typeLabel + '</span>',
       '          </div>',
-      (metaBits ? '          <div class="gw-job__meta">' + metaBits + '</div>' : ''),
-      closesLine,
+      /* meta + closing date share one row so cards with and without a closing
+         date keep the same vertical rhythm across the grid — see careers.html */
+      (metaBits || closesLine
+        ? '          <div class="gw-job__facts">\n' +
+          (metaBits ? '            <div class="gw-job__meta">' + metaBits + '</div>\n' : '') +
+          (closesLine ? closesLine + '\n' : '') +
+          '          </div>'
+        : ''),
       '          <p class="gw-job__summary">' + esc(j.summary) + '</p>',
       details +
       '          <div class="gw-job__actions">' +

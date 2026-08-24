@@ -198,3 +198,52 @@ credits:
   #   licence: exclusive-transfer
   #   attribution: not-required
   #   model-release: n/a
+
+  # ====================================================================
+  # CAREERS — job card heroes. Free stock, verified free for commercial
+  # use with no attribution required. Sourced 2026-07-30.
+  # ====================================================================
+  - file: sections/careers/operations-and-sales-coordinator/card-hero.jpg
+    source: stock-pexels
+    photographer: Pavel Danilyuk
+    date: 2026-07-30
+    licence: pexels-licence
+    attribution: not-required
+    model-release: n/a
+    notes: "pexels.com/photo/woman-working-in-an-office-7654448/"
+
+  - file: sections/careers/sales-and-marketing/card-hero.jpg
+    source: stock-pexels
+    photographer: Pavel Danilyuk
+    date: 2026-07-30
+    licence: pexels-licence
+    attribution: not-required
+    model-release: n/a
+    notes: "pexels.com/photo/colleagues-in-meeting-at-office-7869111/"
+
+  - file: sections/careers/driver/card-hero.jpg
+    source: stock-pexels
+    photographer: Gustavo Fring
+    date: 2026-07-30
+    licence: pexels-licence
+    attribution: not-required
+    model-release: n/a
+    notes: "pexels.com/photo/man-in-plaid-shirt-sitting-beside-steering-wheel-6720527/"
+
+  - file: sections/careers/rfq-coordinator/card-hero.jpg
+    source: stock-pexels
+    photographer: Pixabay
+    date: 2026-07-30
+    licence: pexels-licence
+    attribution: not-required
+    model-release: n/a
+    notes: "CC0 contributor upload — pexels.com/photo/calculator-and-pen-on-table-209224/"
+
+  - file: sections/careers/procurement-assistant/card-hero.jpg
+    source: stock-pexels
+    photographer: Tiger Lily
+    date: 2026-07-30
+    licence: pexels-licence
+    attribution: not-required
+    model-release: n/a
+    notes: "pexels.com/photo/interior-of-a-warehouse-4483610/"

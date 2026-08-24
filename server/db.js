@@ -176,6 +176,7 @@ function ensureColumn(table, column, ddl) {
 ensureColumn('principals', 'cta_label', "TEXT NOT NULL DEFAULT 'See products in division'");
 ensureColumn('principals', 'image_path', 'TEXT DEFAULT NULL');
 ensureColumn('jobs', 'image_path', 'TEXT DEFAULT NULL');
+ensureColumn('jobs', 'image_alt', 'TEXT DEFAULT NULL');
 ensureColumn('jobs', 'closing_date', "TEXT NOT NULL DEFAULT ''");
 ensureColumn('sectors', 'image_path', 'TEXT DEFAULT NULL');
 ensureColumn('sectors', 'image_alt', 'TEXT DEFAULT NULL');

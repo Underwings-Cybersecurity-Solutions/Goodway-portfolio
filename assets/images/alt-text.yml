@@ -323,3 +323,13 @@ images:
   - { file: social/og-quote.jpg,            alt: "Request a Quote — Good Way General Trading" }
   - { file: social/og-privacy.jpg,          alt: "Privacy Policy — Good Way General Trading" }
   - { file: social/og-default.jpg,          alt: "Good Way General Trading" }
+
+  # ==================================================================
+  # CAREERS (5) — job card heroes. Illustrative stock; alts describe the
+  # scene only and make no claim that it depicts Good Way premises/staff.
+  # ==================================================================
+  - { file: sections/careers/operations-and-sales-coordinator/card-hero.jpg, alt: "Coordinator reviewing quotation paperwork at an office desk" }
+  - { file: sections/careers/sales-and-marketing/card-hero.jpg,              alt: "Colleagues reviewing sales and marketing plans in a meeting room" }
+  - { file: sections/careers/driver/card-hero.jpg,                           alt: "Delivery driver checking paperwork in the cab of a truck" }
+  - { file: sections/careers/rfq-coordinator/card-hero.jpg,                  alt: "Calculator and pen on a costing sheet — preparing supplier quotations" }
+  - { file: sections/careers/procurement-assistant/card-hero.jpg,            alt: "Warehouse aisle stocked with industrial supplies on pallet racking" }
