@@ -5498,3 +5498,17 @@ h1.h2-default {
   a { color: #000 !important; text-decoration: none !important; }
   a[href^="mailto:"]::after, a[href^="tel:"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
 }
+
+/* Airport Equipment · Category 03 — BHS & material handling (NZ principal) */
+.gw-bhs__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
+.gw-bhs__chips .gw-chip { background: #fff; font-size: 12.5px; padding: 6px 12px; }
+.gw-bhs__split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+.gw-bhs__panel { background: var(--gw-linen); border: 1px solid var(--gw-border); border-radius: 16px; padding: 28px; }
+.gw-bhs__panel-title { font-family: var(--gw-display); font-size: 1.35rem; font-weight: 600; color: var(--gw-navy); margin: 8px 0 0; }
+.gw-bhs__panel-text { color: var(--gw-muted); font-size: 15px; line-height: 1.6; margin: 10px 0 0; }
+.gw-bhs__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.gw-bhs__product { padding: 20px; }
+.gw-bhs__product:hover { transform: none; }
+.gw-bhs__bullets { grid-template-columns: 1fr; margin-top: 18px; }
+@media (max-width: 991px) { .gw-bhs__split { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .gw-bhs__products { grid-template-columns: 1fr; } .gw-bhs__panel { padding: 22px; } }
